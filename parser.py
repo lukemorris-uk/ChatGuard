@@ -3,21 +3,41 @@ from message import Message
 from datetime import datetime
 
 DATE_FORMAT = "%Y-%m-%d,%H:%M:%S"
+FIELDNAMES = {"Date", "Username", "User tag", "Content", "Mentions"}
 
-with open("small.csv", newline="", encoding="utf-8") as f:
+with open("broken.csv", newline="", encoding="utf-8") as f:
     table = csv.DictReader(f)
+
+    if table.fieldnames is None:
+        raise ValueError("Error, csv file is empty")
+
+    if not FIELDNAMES.issubset(set(table.fieldnames)):
+        raise ValueError("Error, csv file invalid due to missing fields")
+
     message_id = 0
-    Messages = []
+    linenum = 1
+    messages = []
+    errors : list[tuple[int, str]] = []
     for row in table:
-        timestamp : datetime = datetime.strptime(row["Date"], DATE_FORMAT)
-        user_id = row["Username"] + row["User tag"]
-        if len(row["Mentions"]) == 0:
-            mentions = None
-        else:
-            mentions = row["Mentions"].split("、")
+        linenum += 1
+        try:
+            timestamp : datetime = datetime.strptime(row["Date"], DATE_FORMAT)
+            if not row["Username"] or not row["User tag"] or not row["Content"]:
+                raise ValueError("empty field")
+            user_id = row["Username"] + row["User tag"]
+            if len(row["Mentions"]) == 0:
+                mentions = None
+            else:
+                mentions = row["Mentions"].split("、")
+        except (ValueError, TypeError) as error:
+            errors.append(( linenum, str(error) ))
+            continue
         m = Message(message_id=message_id, timestamp=timestamp, user_id=user_id, raw_text=row["Content"], mentions=mentions)
-        Messages.append(m)
+        messages.append(m)
         message_id += 1
 
-print(len(Messages))
-print(Messages[16])
+print(len(messages))
+print(messages[16])
+
+for line, reason in errors:
+    print(f"Row {line}: {reason}")
