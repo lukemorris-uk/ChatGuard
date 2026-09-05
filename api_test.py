@@ -1,3 +1,4 @@
+# scratch file for testing how an api works and experimentation
 import os
 import requests
 
