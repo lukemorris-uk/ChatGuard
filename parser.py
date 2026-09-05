@@ -44,7 +44,7 @@ def parse_file(filepath: str) -> tuple[list[Message], list[tuple[int, str]]]:
     return messages, errors
 
 if __name__ == "__main__":
-    messages, errors = parse_file("example.csv")
+    messages, errors = parse_file("export.csv")
 
     print(len(messages))
 

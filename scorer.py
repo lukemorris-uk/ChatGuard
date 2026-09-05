@@ -77,7 +77,7 @@ def get_hate(m: Message) -> float:
 
 if __name__ == "__main__":
     from parser import parse_file
-    messages, errors = parse_file("example.csv")
+    messages, errors = parse_file("export.csv")
     results = score_messages(messages)
     attach_scores(results, messages)
 
