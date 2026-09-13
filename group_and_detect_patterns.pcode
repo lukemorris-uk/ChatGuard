@@ -1,0 +1,45 @@
+// enriched message layout:-
+// list of message objects:
+//   message object:
+//       message_id
+//       timestamp
+//       user_id
+//       raw_text
+//       mentions
+//       scores
+
+
+function build_user_profiles(messages) -> hastable of dictionaries for each userprofile
+    initialise hash table
+
+    for each message
+        check hash table for userid
+        if not there then
+            add user to hashtable
+        add to message count
+        add to total toxicity score
+        add message object to the users messages list
+
+    return user_profiles
+
+function build_interaction_graph(user_profiles) -> graph of users interactions
+    initialise graph
+
+    for each user
+        add them as a node to the graph
+
+    for each node and user in paralell
+        for each message
+            if message has a mention then
+                add as directed edge towards the user mentioned
+                recompute average toxicity of edge
+
+    return interaction_graph
+
+function detect_targeted_harrasment(interaction_graph) -> return list of top x number of targeters
+    traverse graph to track the top x targeters
+
+    return targeters
+
+function rolling_window_detection(messages) -> all windows and hot windows
+    

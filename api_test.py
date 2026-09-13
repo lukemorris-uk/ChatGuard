@@ -10,7 +10,7 @@ headers = {
 }
 body = {
     "model": "omni-moderation-latest",
-    "input": ["i hate you", "i love you"],
+    "input": ["i hate you"],
 }
 
 response = requests.post("https://api.openai.com/v1/moderations", headers=headers, json=body)
@@ -18,10 +18,6 @@ response = requests.post("https://api.openai.com/v1/moderations", headers=header
 print(response.status_code)
 
 data = response.json()
-
-print(data["results"][0]["category_scores"]["harassment"])
-print(data["results"][1]["category_scores"]["harassment"])
-print(data["results"][0]["categories"]["harassment"])
 
 with open("test_response.json", "w") as f:
     f.write(response.text)
