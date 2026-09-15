@@ -9,3 +9,5 @@ def build_user_profiles(messages: list[Message], table_size) -> UserTable:
 
     return user_profiles
 
+def build_interaction_graph():
+    pass
