@@ -43,10 +43,8 @@ class UserTable:
 
         return users
 
-
     def __hash(self, user_id: str) -> int:
         h = 0
         for c in user_id:
             h = ((h * 31) + ord(c)) % self.table_size
         return h
-

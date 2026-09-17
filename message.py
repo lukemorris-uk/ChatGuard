@@ -7,7 +7,8 @@ class Message:
         self.user_id = user_id
         self.raw_text = raw_text
         self.mentions = mentions
-        self.toxicity: float = 0.0
+        self.toxicitys: list[tuple[str ,float]]
+        self.flagged: bool = False
 
     def __repr__(self) -> str:
         return f"Message({self.message_id}, {self.timestamp}, {self.user_id!r}, {self.raw_text!r}, {self.mentions})"

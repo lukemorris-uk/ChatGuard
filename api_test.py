@@ -10,7 +10,7 @@ headers = {
 }
 body = {
     "model": "omni-moderation-latest",
-    "input": ["i hate you"],
+    "input": ["i hate you", "i love you", "your okay"],
 }
 
 response = requests.post("https://api.openai.com/v1/moderations", headers=headers, json=body)

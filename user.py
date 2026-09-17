@@ -9,5 +9,5 @@ class User:
 
     def record(self, message: Message) -> None:
         self.messages.append(message)
-        self.total_toxicity += message.toxicity
+        self.total_toxicity += message.toxicitys[1][1]
         self.message_count += 1

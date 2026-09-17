@@ -3,28 +3,30 @@ class Edge:
         self.sender_id = sender_id
         self.receiver_id = receiver_id
         self.message_count: int = 0
+        self.flagged_message_count: int = 0
         self.total_toxicity: float = 0.0
+        self.total_flagged_toxicity: float = 0.0
         self.message_ids: list[int] = []
 
     def __repr__(self) -> str:
-        return f"{self.sender_id} -> {self.receiver_id} count: {self.message_count} & total_toxicity: {self.total_toxicity} \n"
+        return f"{self.sender_id} -> {self.receiver_id} # flagged_message_count: {self.flagged_message_count}, total_flagged_toxicity: {self.total_flagged_toxicity}; message_count: {self.message_count}, total_toxicity: {self.total_toxicity} #"
 
-    def add_message(self, toxicity: float, message_id: int) -> None:
-        self.message_count += 1
+    def add_message(self, toxicity: float, message_id: int, flagged: bool) -> None:
+        if flagged:
+            self.flagged_message_count += 1
+            self.total_flagged_toxicity += toxicity
         self.total_toxicity += toxicity
+        self.message_count += 1
         self.message_ids.append(message_id)
 
-    def mean_toxicity(self) -> float:
-        return self.total_toxicity/self.message_count
-
     def weight(self) -> float:
-        return 0.0
+        return self.total_flagged_toxicity
 
 class InteractionGraph:
     def __init__(self):
         self.adjacency_dict: dict[str, list[Edge]] = {}
 
-    def add_interaction(self, sender_id: str, receiver_id: str, toxicity: float, message_id: int) -> None:
+    def add_interaction(self, sender_id: str, receiver_id: str, toxicity: float, message_id: int, flagged: bool) -> None:
         if sender_id == receiver_id: return
         if sender_id not in self.adjacency_dict:
             self.adjacency_dict[sender_id] = []
@@ -33,11 +35,11 @@ class InteractionGraph:
 
         edge = self.get_edge(sender_id, receiver_id)
         if edge is not None:
-            edge.add_message(toxicity, message_id)
+            edge.add_message(toxicity, message_id, flagged)
             return
 
         new_edge = Edge(sender_id, receiver_id)
-        new_edge.add_message(toxicity, message_id)
+        new_edge.add_message(toxicity, message_id, flagged)
         self.adjacency_dict[sender_id].append(new_edge)
 
     def get_edge(self, sender_id: str, receiver_id: str) -> Edge | None:

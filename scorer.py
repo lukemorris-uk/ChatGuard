@@ -5,7 +5,7 @@ import requests
 
 URL = "https://api.openai.com/v1/moderations"
 MODEL = "omni-moderation-latest"
-BATCH_SIZE = 64
+BATCH_SIZE = 32
 MAX_RETRIES = 5
 
 def get_key() -> str:
@@ -16,8 +16,8 @@ def get_key() -> str:
 
     return key
 
-def score_messages(messages: list[Message]) -> list[dict[str, float]]:
-    scores: list[dict[str, float]] = []
+def score_messages(messages: list[Message]) -> tuple[list[dict[str, float]], list[bool]]:
+    scores: tuple[list[dict[str, float]], list[bool]] = [], []
     api_key = get_key()
     texts: list[str] = []
 
@@ -52,7 +52,8 @@ def score_messages(messages: list[Message]) -> list[dict[str, float]]:
             raise RuntimeError(f"Batch at {batch} failed after {MAX_RETRIES} retries")
 
         for result in temp:
-            scores.append(result["category_scores"])
+            scores[0].append(result["category_scores"])
+            scores[1].append(result["flagged"])
         print(f"{batch} succeeded") #temp for debugging
 
 
@@ -64,10 +65,15 @@ def score_messages(messages: list[Message]) -> list[dict[str, float]]:
 
     return scores
 
-def attach_toxicity(scores, messages: list[Message]) -> list[Message]:
+def get_top_two_scores(scores: dict[str, float]) -> list[tuple[str, float]]:
+    top_2_scores = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+    return top_2_scores[:2]
+
+def attach_toxicity_and_flags(scores: tuple[list[dict[str, float]], list[bool]], messages: list[Message]) -> list[Message]:
     i: int  = 0
     for m in messages:
-        m.toxicity = scores[i]["harassment"]
+        m.toxicitys = get_top_two_scores(scores[0][i])
+        m.flagged = scores[1][i]
         i += 1
 
     return messages
@@ -76,4 +82,4 @@ if __name__ == "__main__":
     from chat_parser import parse_file
     messages, errors = parse_file("small.csv")
     scores = score_messages(messages)
-    enriched_messages = attach_toxicity(scores, messages)
+    enriched_messages = attach_toxicity_and_flags(scores, messages)
