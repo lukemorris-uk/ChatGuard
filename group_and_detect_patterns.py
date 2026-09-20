@@ -17,3 +17,5 @@ def build_interaction_graph(messages: list[Message]):
         if message.mentions:
             for mention in message.mentions:
                 interaction_graph.add_interaction(message.user_id, mention, message.score.top_score, message.message_id, message.score.flagged)
+
+    return interaction_graph

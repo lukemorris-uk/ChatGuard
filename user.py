@@ -8,7 +8,7 @@ class User:
         self.total_toxicity: float = 0.0
 
     def __repr__(self) -> str:
-        return (f"{self.user_id}: {self.message_count}, {self.total_toxicity}")
+        return (f"{self.user_id}: message_count {self.message_count}, total_toxicity {self.total_toxicity}")
 
     def record(self, message: Message) -> None:
         self.messages.append(message)
