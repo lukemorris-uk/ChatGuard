@@ -2,10 +2,13 @@ class Edge:
     def __init__(self, sender_id: str, receiver_id: str) -> None:
         self.sender_id = sender_id
         self.receiver_id = receiver_id
+
         self.message_count: int = 0
         self.flagged_message_count: int = 0
+
         self.total_toxicity: float = 0.0
         self.total_flagged_toxicity: float = 0.0
+
         self.message_ids: list[int] = []
 
     def __repr__(self) -> str:

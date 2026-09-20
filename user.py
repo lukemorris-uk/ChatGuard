@@ -7,7 +7,10 @@ class User:
         self.message_count: int = 0
         self.total_toxicity: float = 0.0
 
+    def __repr__(self) -> str:
+        return (f"{self.user_id}: {self.message_count}, {self.total_toxicity}")
+
     def record(self, message: Message) -> None:
         self.messages.append(message)
-        self.total_toxicity += message.toxicitys[1][1]
+        self.total_toxicity += message.score.top_score
         self.message_count += 1
