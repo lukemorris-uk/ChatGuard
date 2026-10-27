@@ -21,4 +21,4 @@ def main(csv_file) -> None:
         print(edge)
 
 if __name__ == "__main__":
-    main("export.csv")
+    main("Discord_chat_Thu.csv")

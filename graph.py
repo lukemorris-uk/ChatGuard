@@ -27,14 +27,14 @@ class Edge:
 
 class InteractionGraph:
     def __init__(self):
-        self.adjacency_dict: dict[str, list[Edge]] = {}
+        self._adjacency_dict: dict[str, list[Edge]] = {}
 
     def add_interaction(self, sender_id: str, receiver_id: str, toxicity: float, message_id: int, flagged: bool) -> None:
         if sender_id == receiver_id: return
-        if sender_id not in self.adjacency_dict:
-            self.adjacency_dict[sender_id] = []
-        if receiver_id not in self.adjacency_dict:
-            self.adjacency_dict[receiver_id] = []
+        if sender_id not in self._adjacency_dict:
+            self._adjacency_dict[sender_id] = []
+        if receiver_id not in self._adjacency_dict:
+            self._adjacency_dict[receiver_id] = []
 
         edge = self.get_edge(sender_id, receiver_id)
         if edge is not None:
@@ -43,12 +43,12 @@ class InteractionGraph:
 
         new_edge = Edge(sender_id, receiver_id)
         new_edge.add_message(toxicity, message_id, flagged)
-        self.adjacency_dict[sender_id].append(new_edge)
+        self._adjacency_dict[sender_id].append(new_edge)
 
     def get_edge(self, sender_id: str, receiver_id: str) -> Edge | None:
         if sender_id == receiver_id: return None
-        if sender_id not in self.adjacency_dict: return None
-        for edge in self.adjacency_dict[sender_id]:
+        if sender_id not in self._adjacency_dict: return None
+        for edge in self._adjacency_dict[sender_id]:
             if edge.receiver_id == receiver_id:
                 return edge
 
@@ -56,15 +56,15 @@ class InteractionGraph:
 
     def out_neighbours(self, user_id: str) -> list[str]:
         neighbours: list[str] = []
-        if user_id not in self.adjacency_dict: return neighbours
-        for edge in self.adjacency_dict[user_id]:
+        if user_id not in self._adjacency_dict: return neighbours
+        for edge in self._adjacency_dict[user_id]:
             neighbours.append(edge.receiver_id)
 
         return neighbours
 
     def all_edges(self) -> list[Edge]:
         edges: list[Edge] = []
-        for receivers in self.adjacency_dict.values():
+        for receivers in self._adjacency_dict.values():
             for edge in receivers:
                 edges.append(edge)
 
@@ -72,7 +72,7 @@ class InteractionGraph:
 
     def all_nodes(self) -> list[str]:
         nodes: list[str] = []
-        for sender in self.adjacency_dict:
+        for sender in self._adjacency_dict:
             nodes.append(sender)
 
         return nodes

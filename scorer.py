@@ -63,26 +63,6 @@ def get_scores_from_api(texts: list[str]) -> list[Score]:
             time.sleep(2**attempt)
         else:
             raise RuntimeError(f"Batch at {batch} failed after {MAX_RETRIES} retries")
-
-        #     if response.status_code == 429:
-        #         time.sleep(2**(attempt + 1))
-        #         continue
-        #     if response.status_code != 200:
-        #         body = response.text[:500]
-        #         try:
-        #             details = response.json()["error"]["message"]
-        #         except (ValueError, KeyError, TypeError):
-        #             details = f"non-JSON response: {body!r}"
-        #         raise RuntimeError(f"API error {response.status_code}: {details}")
-        #     else:
-        #         result_buff = response.json()["results"]
-        #         results.extend(result_buff)
-        #         break
-        # else:
-        #     raise RuntimeError(f"Batch at {batch} failed after {MAX_RETRIES} retries")
-        #
-        # print(f"{batch} succeeded")
-
     for result in results:
         top_score = get_top_score(result["category_scores"])
         scores.append(Score(top_score[1], top_score[0], result["flagged"], result["category_scores"]))

@@ -1,7 +1,7 @@
 env/
 __pycache__/
 *.pyc
+*.csv
 .env
-export.csv
-test_response.json
+example_response.json
 todo.md
